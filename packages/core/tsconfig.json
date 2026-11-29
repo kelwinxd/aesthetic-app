@@ -1,0 +1,4 @@
+{
+  "extends": "@aesthetic/tsconfig/library.json",
+  "include": ["src"]
+}

@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "Expo (use after expo/tsconfig.base)",
+  "extends": "./base.json"
+}

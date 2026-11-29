@@ -1,0 +1,29 @@
+{
+  "name": "aesthetic-app",
+  "private": true,
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@aesthetic/mobile --filter=@aesthetic/web",
+    "dev:mobile": "pnpm --filter @aesthetic/mobile start",
+    "dev:web": "turbo run dev --filter=@aesthetic/web",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "supabase": "supabase",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:status": "supabase status"
+  },
+  "devDependencies": {
+    "@aesthetic/prettier-config": "workspace:*",
+    "prettier": "catalog:",
+    "supabase": "^3.4.0",
+    "turbo": "^2.11.13"
+  },
+  "prettier": "@aesthetic/prettier-config"
+}
