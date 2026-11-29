@@ -22,7 +22,7 @@ o Metro resolve `@aesthetic/core` automaticamente e o Next usa `transpilePackage
 
 ## Pré-requisitos
 
-- Node.js **>= 20.19.4** (recomendado 24, ver `.nvmrc`)
+- Node.js **22.13+, 24.3+ ou 26+** (exigência do Expo SDK 58; recomendado 24, ver `.nvmrc`)
 - pnpm **12** (`corepack enable` usa a versão de `packageManager` no `package.json`)
 - Mobile: app **Expo Go** no celular, ou emulador Android / simulador iOS
 - Supabase local (opcional por enquanto): Docker rodando
