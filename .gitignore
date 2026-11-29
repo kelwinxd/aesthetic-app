@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# turborepo
+.turbo/
+
+# builds
+dist/
+.next/
+out/
+build/
+
+# env
+.env
+.env*.local
+
+# misc
+.DS_Store
+*.log
+*.tsbuildinfo

@@ -1,0 +1,19 @@
+pnpm-lock.yaml
+node_modules/
+.turbo/
+.next/
+.expo/
+dist/
+build/
+out/
+apps/mobile/ios/
+apps/mobile/android/
+apps/web/next-env.d.ts
+apps/mobile/expo-env.d.ts
+supabase/.temp/
+supabase/.branches/
+
+# docs / generated config kept as authored
+/plan.md
+/aesthetic-project.md
+supabase/config.jsonc

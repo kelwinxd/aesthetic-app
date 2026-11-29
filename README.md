@@ -1,0 +1,70 @@
+# Aesthetic Finder
+
+Monorepo do app (Expo) e do site (Next.js), gerenciado com **pnpm workspaces** + **Turborepo**.
+Contexto do produto: [`aesthetic-project.md`](./aesthetic-project.md) · plano de execução: [`plan.md`](./plan.md).
+
+## Estrutura
+
+```
+apps/
+  mobile/              Expo SDK 58, TypeScript, Expo Router (src/app)
+  web/                 Next.js 15 App Router, TypeScript (src/app)
+packages/
+  core/                TS puro + zod (tipos, schemas, catálogo, prompts)
+  tsconfig/            tsconfigs compartilhados (base, library, nextjs, expo)
+  eslint-config/       ESLint flat config compartilhado (base, next, expo)
+  prettier-config/     Prettier compartilhado (usado na raiz)
+supabase/              Supabase CLI (config.jsonc); migrations/functions/seed entram depois
+```
+
+Pacotes internos são consumidos direto do código-fonte (`workspace:*`), sem etapa de build:
+o Metro resolve `@aesthetic/core` automaticamente e o Next usa `transpilePackages`.
+
+## Pré-requisitos
+
+- Node.js **>= 20.19.4** (recomendado 24, ver `.nvmrc`)
+- pnpm **12** (`corepack enable` usa a versão de `packageManager` no `package.json`)
+- Mobile: app **Expo Go** no celular, ou emulador Android / simulador iOS
+- Supabase local (opcional por enquanto): Docker rodando
+
+## Setup
+
+```bash
+pnpm install
+pnpm dev
+```
+
+`pnpm dev` sobe em paralelo:
+
+- **web** → http://localhost:3000
+- **mobile** → Metro em http://localhost:8081 (escaneie o QR code com o Expo Go)
+
+> O Turborepo roda os dois processos sem TTY interativo, então os atalhos do Expo CLI
+> (`a`, `i`, `r`…) não funcionam aqui. Para usá-los, rode `pnpm dev:mobile` ou
+> `pnpm --filter @aesthetic/mobile start` em outro terminal.
+
+## Comandos
+
+| Comando             | O que faz                                          |
+| ------------------- | -------------------------------------------------- |
+| `pnpm dev`          | mobile + web em paralelo                           |
+| `pnpm dev:mobile`   | só o app Expo                                      |
+| `pnpm dev:web`      | só o site Next.js                                  |
+| `pnpm build`        | build de produção (web)                            |
+| `pnpm lint`         | ESLint em todos os pacotes                         |
+| `pnpm typecheck`    | `tsc --noEmit` em todos os pacotes                 |
+| `pnpm format`       | Prettier em todo o repo (`format:check` só valida) |
+| `pnpm db:start`     | sobe o Supabase local (Docker)                     |
+| `pnpm db:stop`      | derruba o Supabase local                           |
+| `pnpm supabase ...` | qualquer comando do Supabase CLI                   |
+
+Para rodar algo num pacote só: `pnpm --filter <nome> <script>`
+(ex.: `pnpm --filter @aesthetic/mobile android`).
+
+## Dependências
+
+- Adicione dependências no pacote que as usa: `pnpm --filter @aesthetic/web add <pkg>`.
+- No mobile, use `pnpm --filter @aesthetic/mobile exec expo install <pkg>` para pegar versões
+  compatíveis com o SDK.
+- Versões compartilhadas (TypeScript, ESLint, Prettier, zod) ficam no `catalog` do
+  `pnpm-workspace.yaml`.
