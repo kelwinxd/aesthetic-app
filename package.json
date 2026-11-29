@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "turbo run dev --filter=@aesthetic/mobile --filter=@aesthetic/web",
-    "dev:mobile": "turbo run dev --filter=@aesthetic/mobile",
+    "dev:mobile": "pnpm --filter @aesthetic/mobile start",
     "dev:web": "turbo run dev --filter=@aesthetic/web",
     "build": "turbo run build",
     "lint": "turbo run lint",

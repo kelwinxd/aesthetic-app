@@ -40,15 +40,15 @@ pnpm dev
 - **mobile** → Metro em http://localhost:8081 (escaneie o QR code com o Expo Go)
 
 > O Turborepo roda os dois processos sem TTY interativo, então os atalhos do Expo CLI
-> (`a`, `i`, `r`…) não funcionam aqui. Para usá-los, rode `pnpm dev:mobile` ou
-> `pnpm --filter @aesthetic/mobile start` em outro terminal.
+> (`a`, `i`, `r`…) não funcionam aqui. Para usá-los, rode `pnpm dev:mobile` (chama o
+> Expo direto, sem Turbo) em outro terminal.
 
 ## Comandos
 
 | Comando             | O que faz                                          |
 | ------------------- | -------------------------------------------------- |
 | `pnpm dev`          | mobile + web em paralelo                           |
-| `pnpm dev:mobile`   | só o app Expo                                      |
+| `pnpm dev:mobile`   | só o app Expo (interativo, sem Turbo)              |
 | `pnpm dev:web`      | só o site Next.js                                  |
 | `pnpm build`        | build de produção (web)                            |
 | `pnpm lint`         | ESLint em todos os pacotes                         |
