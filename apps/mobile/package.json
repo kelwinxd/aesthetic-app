@@ -11,7 +11,8 @@
     "web": "expo start --web",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "reset-project": "node ./scripts/reset-project.js"
+    "reset-project": "node ./scripts/reset-project.js",
+    "test": "jest"
   },
   "dependencies": {
     "@aesthetic/core": "workspace:*",
@@ -42,8 +43,21 @@
   "devDependencies": {
     "@aesthetic/eslint-config": "workspace:*",
     "@aesthetic/tsconfig": "workspace:*",
+    "@testing-library/react-native": "^14.1.0",
+    "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
     "eslint": "catalog:",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.16",
     "typescript": "catalog:"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "transformIgnorePatterns": [
+      "node_modules/(?!(.pnpm|(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|standard-navigation))"
+    ],
+    "moduleNameMapper": {
+      "\\.css$": "<rootDir>/jest/style-mock.js"
+    }
   }
 }

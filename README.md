@@ -45,18 +45,19 @@ pnpm dev
 
 ## Comandos
 
-| Comando             | O que faz                                          |
-| ------------------- | -------------------------------------------------- |
-| `pnpm dev`          | mobile + web em paralelo                           |
-| `pnpm dev:mobile`   | só o app Expo (interativo, sem Turbo)              |
-| `pnpm dev:web`      | só o site Next.js                                  |
-| `pnpm build`        | build de produção (web)                            |
-| `pnpm lint`         | ESLint em todos os pacotes                         |
-| `pnpm typecheck`    | `tsc --noEmit` em todos os pacotes                 |
-| `pnpm format`       | Prettier em todo o repo (`format:check` só valida) |
-| `pnpm db:start`     | sobe o Supabase local (Docker)                     |
-| `pnpm db:stop`      | derruba o Supabase local                           |
-| `pnpm supabase ...` | qualquer comando do Supabase CLI                   |
+| Comando             | O que faz                                           |
+| ------------------- | --------------------------------------------------- |
+| `pnpm dev`          | mobile + web em paralelo                            |
+| `pnpm dev:mobile`   | só o app Expo (interativo, sem Turbo)               |
+| `pnpm dev:web`      | só o site Next.js                                   |
+| `pnpm build`        | build de produção (web)                             |
+| `pnpm lint`         | ESLint em todos os pacotes                          |
+| `pnpm typecheck`    | `tsc --noEmit` em todos os pacotes                  |
+| `pnpm test`         | testes (Vitest no core, Jest + jest-expo no mobile) |
+| `pnpm format`       | Prettier em todo o repo (`format:check` só valida)  |
+| `pnpm db:start`     | sobe o Supabase local (Docker)                      |
+| `pnpm db:stop`      | derruba o Supabase local                            |
+| `pnpm supabase ...` | qualquer comando do Supabase CLI                    |
 
 Para rodar algo num pacote só: `pnpm --filter <nome> <script>`
 (ex.: `pnpm --filter @aesthetic/mobile android`).
@@ -68,3 +69,23 @@ Para rodar algo num pacote só: `pnpm --filter <nome> <script>`
   compatíveis com o SDK.
 - Versões compartilhadas (TypeScript, ESLint, Prettier, zod) ficam no `catalog` do
   `pnpm-workspace.yaml`.
+
+## Testes
+
+- `packages/core`: **Vitest** (`*.test.ts` ao lado do código).
+- `apps/mobile`: **Jest + jest-expo + React Native Testing Library** (arquivos `*-test.tsx`
+  em `__tests__/`), conforme o guia oficial do Expo.
+
+## CI (GitHub Actions)
+
+- **`CI`** (`.github/workflows/ci.yml`): em todo PR e push na `main`, roda
+  `format:check`, `lint`, `typecheck`, `test` e `build`.
+- **`EAS Build (preview)`** (`.github/workflows/eas-preview.yml`): em PRs que mexem no
+  mobile/core, dispara um build `preview` (Android APK + iOS ad hoc, distribuição interna)
+  no EAS. Fica **desligado** (o job passa sem fazer nada) até configurar:
+  1. Criar a conta Expo e rodar uma vez, localmente, em `apps/mobile`:
+     `npx eas-cli@latest init` e `npx eas-cli@latest build --profile preview --platform all`
+     (gera o `projectId`, `ios.bundleIdentifier`/`android.package` e as credenciais).
+     Faça commit das mudanças no `app.json`.
+  2. Criar um [personal access token](https://expo.dev/settings/access-tokens) e salvar
+     como secret `EXPO_TOKEN` no repositório (Settings → Secrets and variables → Actions).

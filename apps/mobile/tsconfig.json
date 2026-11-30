@@ -1,7 +1,7 @@
 {
   "extends": ["expo/tsconfig.base", "@aesthetic/tsconfig/expo.json"],
   "compilerOptions": {
-    "types": ["expo/types"],
+    "types": ["expo/types", "jest"],
     "paths": {
       "@/*": ["./src/*"],
       "@/assets/*": ["./assets/*"]
