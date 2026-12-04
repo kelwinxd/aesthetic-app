@@ -80,12 +80,18 @@ Para rodar algo num pacote só: `pnpm --filter <nome> <script>`
 
 - **`CI`** (`.github/workflows/ci.yml`): em todo PR e push na `main`, roda
   `format:check`, `lint`, `typecheck`, `test` e `build`.
-- **`EAS Build (preview)`** (`.github/workflows/eas-preview.yml`): em PRs que mexem no
-  mobile/core, dispara um build `preview` (Android APK + iOS ad hoc, distribuição interna)
-  no EAS. Fica **desligado** (o job passa sem fazer nada) até configurar:
+- **`EAS Build (preview)`** (`.github/workflows/eas-preview.yml`): dispara um build
+  `preview` (distribuição interna) no EAS. **Não roda em todo push**, para não gastar a cota
+  do plano grátis. Dispara de dois jeitos:
+  - **Manual:** Actions → _EAS Build (preview)_ → _Run workflow_, escolhendo `android`
+    (padrão), `ios` ou `all`.
+  - **Etiqueta no PR:** adicionar a etiqueta `eas-preview` num PR (builda só Android).
+
+  iOS exige conta Apple Developer e aparelhos cadastrados no EAS; até lá, use só `android`.
+  Fica **desligado** (o job passa sem fazer nada) até configurar:
   1. Criar a conta Expo e rodar uma vez, localmente, em `apps/mobile`:
-     `npx eas-cli@latest init` e `npx eas-cli@latest build --profile preview --platform all`
-     (gera o `projectId`, `ios.bundleIdentifier`/`android.package` e as credenciais).
-     Faça commit das mudanças no `app.json`.
+     `npx eas-cli@latest init` e `npx eas-cli@latest build --profile preview --platform android`
+     (gera o `projectId`, `android.package` e as credenciais; repita com `ios` quando tiver a
+     conta Apple). Faça commit das mudanças no `app.json`.
   2. Criar um [personal access token](https://expo.dev/settings/access-tokens) e salvar
      como secret `EXPO_TOKEN` no repositório (Settings → Secrets and variables → Actions).

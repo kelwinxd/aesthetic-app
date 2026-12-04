@@ -1,12 +1,20 @@
 name: EAS Build (preview)
 
+# Não roda em todo push: cada build gasta a cota do plano grátis do EAS, e cancelar
+# este job não cancela um build já enfileirado (--no-wait).
+# Dispara de dois jeitos:
+#   1. Manual (Actions → EAS Build (preview) → Run workflow), escolhendo a plataforma.
+#   2. Adicionando a etiqueta `eas-preview` num PR (só Android).
 on:
-  pull_request:
-    paths:
-      - apps/mobile/**
-      - packages/core/**
-      - pnpm-lock.yaml
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Plataforma (iOS exige conta Apple Developer e aparelhos cadastrados no EAS)
+        type: choice
+        options: [android, ios, all]
+        default: android
+  pull_request:
+    types: [labeled]
 
 concurrency:
   group: eas-preview-${{ github.ref }}
@@ -17,10 +25,12 @@ permissions:
 
 jobs:
   build:
-    name: EAS Build preview (Android + iOS)
+    name: EAS Build preview
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'eas-preview'
     runs-on: ubuntu-latest
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      PLATFORM: ${{ inputs.platform || 'android' }}
     steps:
       - name: Verifica EXPO_TOKEN
         id: token
@@ -58,4 +68,4 @@ jobs:
       - if: steps.token.outputs.enabled == 'true'
         name: Dispara EAS Build
         working-directory: apps/mobile
-        run: eas build --profile preview --platform all --non-interactive --no-wait
+        run: eas build --profile preview --platform "$PLATFORM" --non-interactive --no-wait
