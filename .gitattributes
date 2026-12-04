@@ -1,0 +1,14 @@
+# Texto sempre com LF (igual ao Prettier e ao .editorconfig), inclusive no Windows.
+* text=auto eol=lf
+
+# Binários: sem conversão de fim de linha.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
