@@ -14,7 +14,7 @@ packages/
   tsconfig/            tsconfigs compartilhados (base, library, nextjs, expo)
   eslint-config/       ESLint flat config compartilhado (base, next, expo)
   prettier-config/     Prettier compartilhado (usado na raiz)
-supabase/              Supabase CLI (config.jsonc); migrations/functions/seed entram depois
+supabase/              Supabase CLI: migrations/, seed.sql (gerado do core), tests/ (RLS via PGlite)
 ```
 
 Pacotes internos são consumidos direto do código-fonte (`workspace:*`), sem etapa de build:
@@ -75,6 +75,22 @@ Para rodar algo num pacote só: `pnpm --filter <nome> <script>`
 - `packages/core`: **Vitest** (`*.test.ts` ao lado do código).
 - `apps/mobile`: **Jest + jest-expo + React Native Testing Library** (arquivos `*-test.tsx`
   em `__tests__/`), conforme o guia oficial do Expo.
+- `supabase`: `tests/rls.test.mjs` aplica todas as migrations e o seed num Postgres em WASM
+  (PGlite, sem Docker) e testa RLS, permissões por coluna, limites do plano grátis e storage.
+  Usa stubs mínimos de `auth`/`storage`; não substitui testar no Supabase de verdade.
+
+## Banco de dados (Supabase)
+
+- Schema em `supabase/migrations/`. Toda tabela tem RLS; o que a IA gera (`analyses`,
+  `outfits`) e o plano do usuário (`profiles.plan`) só são gravados pelas Edge Functions com a
+  service role.
+- Limites do plano grátis (1 análise, 30 peças) ficam em triggers no banco e espelham
+  `FREE_LIMITS` de `@aesthetic/core`.
+- Catálogo de aesthetics: edite `packages/core/src/aesthetics/catalog.ts` e rode
+  `pnpm --filter @aesthetic/core db:seed` para regenerar `supabase/seed.sql`. Um teste falha se
+  o seed estiver desatualizado.
+- Variáveis de ambiente: copie os `.env.example` (`apps/mobile`, `apps/web`, `supabase`). Chaves
+  de IA (Anthropic, OpenAI) ficam **só** em `supabase/.env` / secrets das Edge Functions.
 
 ## CI (GitHub Actions)
 

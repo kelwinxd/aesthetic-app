@@ -8,8 +8,9 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "db:seed": "tsx scripts/write-seed.ts"
   },
   "dependencies": {
     "zod": "catalog:"
@@ -17,7 +18,9 @@
   "devDependencies": {
     "@aesthetic/eslint-config": "workspace:*",
     "@aesthetic/tsconfig": "workspace:*",
+    "@types/node": "^24.19.4",
     "eslint": "catalog:",
+    "tsx": "^4.23.15",
     "typescript": "catalog:",
     "vitest": "^5.1.2"
   }

@@ -1,9 +1,12 @@
 packages:
   - apps/*
   - packages/*
+  - supabase
 
 allowBuilds:
   '@parcel/watcher': false
+  # tsx funciona com o binário do pacote opcional do esbuild; o postinstall não é necessário.
+  esbuild: false
 
 catalog:
   eslint: ^9.39.5
